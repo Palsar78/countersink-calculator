@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>מחשבון תיקון שקען CNC</title>
+<title>מחשבון תיקון שקען</title>
 
 <style>
 
@@ -89,11 +89,6 @@ button:hover{
     margin-top:20px;
 }
 
-.unit{
-    font-size:24px;
-    margin-top:10px;
-}
-
 .green{
     color:#008c3a;
 }
@@ -120,7 +115,7 @@ footer{
 
     <div class="card">
 
-        <h1>מחשבון תיקון שקען CNC</h1>
+        <h1>מחשבון תיקון שקען</h1>
 
         <label>זווית שקען</label>
         <select id="angle">
@@ -137,20 +132,14 @@ footer{
             <input type="number" id="customAngle" step="0.1">
         </div>
 
-        <label>יחידות</label>
-        <select id="units">
-            <option value="מ״מ">מ״מ</option>
-            <option value="אינץ׳">אינץ׳</option>
-        </select>
-
-        <label>קוטר נדרש</label>
+        <label>קוטר נדרש (מ״מ)</label>
         <input
             type="number"
             id="target"
             step="0.0001"
             value="10">
 
-        <label>קוטר שהתקבל</label>
+        <label>קוטר שהתקבל (מ״מ)</label>
         <input
             type="number"
             id="actual"
@@ -213,9 +202,6 @@ function calculate() {
         document.getElementById("actual").value
     );
 
-    const units =
-        document.getElementById("units").value;
-
     if (
         isNaN(angle) ||
         isNaN(target) ||
@@ -241,7 +227,6 @@ function calculate() {
                 אין צורך בתיקון
             </div>
         `;
-
         return;
     }
 
@@ -260,11 +245,7 @@ function calculate() {
             </div>
 
             <div class="value green">
-                ${value}
-            </div>
-
-            <div class="unit">
-                ${units}
+                ${value} מ״מ
             </div>
         `;
 
@@ -280,11 +261,7 @@ function calculate() {
             </div>
 
             <div class="value red">
-                ${value}
-            </div>
-
-            <div class="unit">
-                ${units}
+                ${value} מ״מ
             </div>
         `;
     }
