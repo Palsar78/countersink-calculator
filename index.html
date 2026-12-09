@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחשבון תיקון שקען CNC</title>
 
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f8;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    font-size:28px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    box-sizing:border-box;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0078d7;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0065b3;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+}
+
+.title{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.action{
+    font-size:34px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.value{
+    font-size:64px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.green{
+    color:#008c3a;
+}
+
+.red{
+    color:#cc0000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1>מחשבון תיקון שקען CNC</h1>
+
+<label>זווית שקען</label>
+<select id="angle">
+    <option value="60">60°</option>
+    <option value="82">82°</option>
+    <option value="90">90°</option>
+    <option value="100" selected>100°</option>
+    <option value="120">120°</option>
+    <option value="custom">הזנה ידנית</option>
+</select>
+
+<div id="customContainer" style="display:none;">
+    <label>זווית ידנית</label>
+    <input type="number" id="customAngle" step="0.1">
+</div>
+
+<label>יחידות</label>
+<select id="units">
+    <option value="מ״מ">מ״מ</option>
+    <option value="אינץ׳">אינץ׳</option>
+</select>
+
+<label>קוטר נדרש</label>
+<input type="number" id="target" step="0.0001">
+
+<label>קוטר שהתקבל</label>
+<input type="number" id="actual" step="0.0001">
+
+<button onclick="calculate()">
+    חשב תיקון Z
+</button>
+
+<div id="result" class="result"></div>
+
+</div>
+</div>
+
+<script>
+
+document.getElementById('
