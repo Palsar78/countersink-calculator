@@ -107,6 +107,7 @@ footer{
 }
 
 </style>
+
 </head>
 
 <body>
@@ -163,30 +164,29 @@ footer{
 <script>
 
 document
-    .getElementById("angle")
-    .addEventListener("change", function () {
+    .getElementById('angle')
+    .addEventListener('change', function () {
 
         const customContainer =
-            document.getElementById("customContainer");
+            document.getElementById('customContainer');
 
-        if (this.value === "custom") {
-            customContainer.style.display = "block";
-        } else {
-            customContainer.style.display = "none";
-        }
+        customContainer.style.display =
+            this.value === 'custom'
+                ? 'block'
+                : 'none';
     });
 
 function calculate() {
 
     let angleValue =
-        document.getElementById("angle").value;
+        document.getElementById('angle').value;
 
     let angle;
 
-    if (angleValue === "custom") {
+    if (angleValue === 'custom') {
 
         angle = parseFloat(
-            document.getElementById("customAngle").value
+            document.getElementById('customAngle').value
         );
 
     } else {
@@ -195,11 +195,11 @@ function calculate() {
     }
 
     const target = parseFloat(
-        document.getElementById("target").value
+        document.getElementById('target').value
     );
 
     const actual = parseFloat(
-        document.getElementById("actual").value
+        document.getElementById('actual').value
     );
 
     if (
@@ -207,7 +207,7 @@ function calculate() {
         isNaN(target) ||
         isNaN(actual)
     ) {
-        alert("יש למלא את כל השדות");
+        alert('יש למלא את כל השדות');
         return;
     }
 
@@ -218,7 +218,7 @@ function calculate() {
         (2 * Math.tan((angle / 2) * Math.PI / 180));
 
     const result =
-        document.getElementById("result");
+        document.getElementById('result');
 
     if (Math.abs(deltaZ) < 0.0001) {
 
@@ -227,6 +227,7 @@ function calculate() {
                 אין צורך בתיקון
             </div>
         `;
+
         return;
     }
 
