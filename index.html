@@ -1,270 +1,281 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחשבון תיקון שקען</title>
 
-<title>מחשבון תיקון שקען</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
 
-<style>
-body{
-    font-family:Arial,sans-serif;
-    background:#f4f6f8;
-    margin:0;
-    padding:20px;
-}
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
 
-.container{
-    max-width:500px;
-    margin:auto;
-}
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
 
-.card{
-    background:#ffffff;
-    border-radius:15px;
-    padding:25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.1);
-}
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
 
-h1{
-    text-align:center;
-    font-size:28px;
-    margin-bottom:30px;
-}
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
 
-label{
-    display:block;
-    margin-top:15px;
-    margin-bottom:5px;
-    font-weight:bold;
-}
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
 
-input,
-select{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    box-sizing:border-box;
-    font-size:16px;
-}
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #0078d7;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-button{
-    width:100%;
-    margin-top:25px;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    background:#0078d7;
-    color:white;
-    font-size:22px;
-    font-weight:bold;
-    cursor:pointer;
-}
+        button:hover {
+            background: #0065b3;
+        }
 
-button:hover{
-    background:#0065b3;
-}
+        .result {
+            margin-top: 30px;
+            text-align: center;
+        }
 
-.result{
-    margin-top:25px;
-    text-align:center;
-}
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+        }
 
-.title{
-    font-size:28px;
-    font-weight:bold;
-}
+        .action {
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
 
-.action{
-    font-size:34px;
-    font-weight:bold;
-    margin-top:15px;
-}
+        .value {
+            font-size: 64px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
 
-.value{
-    font-size:64px;
-    font-weight:bold;
-    margin-top:20px;
-}
+        .green {
+            color: #008c3a;
+        }
 
-.green{
-    color:#008c3a;
-}
+        .red {
+            color: #cc0000;
+        }
 
-.red{
-    color:#cc0000;
-}
-
-footer{
-    text-align:center;
-    margin-top:30px;
-    padding-top:15px;
-    border-top:1px solid #ddd;
-    color:#666;
-    font-size:14px;
-}
-</style>
-
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <div class="card">
+        <div class="card">
 
-        <h1>מחשבון תיקון שקען</h1>
+            <h1>מחשבון תיקון שקען</h1>
 
-        <label>זווית שקען</label>
-        <select id="angle">
-            <option value="60">60°</option>
-            <option value="82">82°</option>
-            <option value="90">90°</option>
-            <option value="100" selected>100°</option>
-            <option value="120">120°</option>
-            <option value="custom">הזנה ידנית</option>
-        </select>
+            <label>זווית שקען</label>
 
-        <div id="customContainer" style="display:none;">
-            <label>זווית ידנית</label>
-            <input type="number" id="customAngle" step="0.1">
+            <select id="angle">
+                <option value="60">60°</option>
+                <option value="82">82°</option>
+                <option value="90">90°</option>
+                <option value="100" selected>100°</option>
+                <option value="120">120°</option>
+                <option value="custom">הזנה ידנית</option>
+            </select>
+
+            <div id="customContainer" style="display:none">
+
+                <label>זווית ידנית</label>
+
+                <input
+                    type="number"
+                    id="customAngle"
+                    step="0.1">
+
+            </div>
+
+            <label>קוטר נדרש (מ״מ)</label>
+
+            <input
+                type="number"
+                id="target"
+                step="0.0001"
+                value="10">
+
+            <label>קוטר שהתקבל (מ״מ)</label>
+
+            <input
+                type="number"
+                id="actual"
+                step="0.0001"
+                value="9.8">
+
+            <button type="button" onclick="calculate()">
+                חשב תיקון Z
+            </button>
+
+            <div id="result" class="result"></div>
+
         </div>
 
-        <label>קוטר נדרש (מ״מ)</label>
-        <input
-            type="number"
-            id="target"
-            step="0.0001"
-            value="10">
-
-        <label>קוטר שהתקבל (מ״מ)</label>
-        <input
-            type="number"
-            id="actual"
-            step="0.0001"
-            value="9.8">
-
-        <button onclick="calculate()">
-            חשב תיקון Z
-        </button>
-
-        <div id="result" class="result"></div>
+        <footer>
+            © 2026 EVGENIM | CNC Countersink Calculator
+        </footer>
 
     </div>
 
-    <footer>
-        © 2026 EVGENIM | CNC Countersink Calculator
-    </footer>
+    <script>
 
-</div>
+        const angleSelect =
+            document.getElementById("angle");
 
-<script>
+        angleSelect.addEventListener("change", function () {
 
-document.getElementById('angle').addEventListener('change', function () {
+            const customContainer =
+                document.getElementById("customContainer");
 
-    const customContainer =
-        document.getElementById('customContainer');
+            if (this.value === "custom") {
+                customContainer.style.display = "block";
+            } else {
+                customContainer.style.display = "none";
+            }
 
-    customContainer.style.display =
-        this.value === 'custom'
-            ? 'block'
-            : 'none';
-});
+        });
 
-function calculate() {
+        function calculate() {
 
-    let angleValue =
-        document.getElementById('angle').value;
+            let angle;
 
-    let angle;
+            if (angleSelect.value === "custom") {
 
-    if (angleValue === 'custom') {
+                angle = parseFloat(
+                    document.getElementById(
+                        "customAngle"
+                    ).value
+                );
 
-        angle = parseFloat(
-            document.getElementById('customAngle').value
-        );
+            } else {
 
-    } else {
+                angle = parseFloat(
+                    angleSelect.value
+                );
+            }
 
-        angle = parseFloat(angleValue);
-    }
+            const target = parseFloat(
+                document.getElementById(
+                    "target"
+                ).value
+            );
 
-    const target = parseFloat(
-        document.getElementById('target').value
-    );
+            const actual = parseFloat(
+                document.getElementById(
+                    "actual"
+                ).value
+            );
 
-    const actual = parseFloat(
-        document.getElementById('actual').value
-    );
+            if (
+                isNaN(angle) ||
+                isNaN(target) ||
+                isNaN(actual)
+            ) {
+                alert("יש למלא את כל השדות");
+                return;
+            }
 
-    if (
-        isNaN(angle) ||
-        isNaN(target) ||
-        isNaN(actual)
-    ) {
-        alert('יש למלא את כל השדות');
-        return;
-    }
+            const deltaZ =
+                (target - actual) /
+                (
+                    2 *
+                    Math.tan(
+                        (angle / 2) *
+                        Math.PI / 180
+                    )
+                );
 
-    const deltaD = target - actual;
+            const result =
+                document.getElementById(
+                    "result"
+                );
 
-    const deltaZ =
-        deltaD /
-        (2 * Math.tan((angle / 2) * Math.PI / 180));
+            if (
+                Math.abs(deltaZ) < 0.0001
+            ) {
 
-    const result =
-        document.getElementById('result');
+                result.innerHTML =
+                    '<div class="title">אין צורך בתיקון</div>';
 
-    if (Math.abs(deltaZ) < 0.0001) {
+                return;
+            }
 
-        result.innerHTML = `
-            <div class="title">
-                אין צורך בתיקון
-            </div>
-        `;
+            const value =
+                Math.abs(deltaZ)
+                    .toFixed(4);
 
-        return;
-    }
+            if (deltaZ > 0) {
 
-    const value =
-        Math.abs(deltaZ).toFixed(4);
+                result.innerHTML =
+                    '<div class="title green">תיקון Z</div>' +
+                    '<div class="action green">▼ להעמיק</div>' +
+                    '<div class="value green">' +
+                    value +
+                    ' מ״מ</div>';
 
-    if (deltaZ > 0) {
+            } else {
 
-        result.innerHTML = `
-            <div class="title green">
-                תיקון Z
-            </div>
+                result.innerHTML =
+                    '<div class="title red">תיקון Z</div>' +
+                    '<div class="action red">▲ להרים כלי</div>' +
+                    '<div class="value red">' +
+                    value +
+                    ' מ״מ</div>';
+            }
+        }
 
-            <div class="action green">
-                ▼ להעמיק
-            </div>
-
-            <div class="value green">
-                ${value} מ״מ
-            </div>
-        `;
-
-    } else {
-
-        result.innerHTML = `
-            <div class="title red">
-                תיקון Z
-            </div>
-
-            <div class="action red">
-                ▲ להרים כלי
-            </div>
-
-            <div class="value red">
-                ${value} מ״מ
-            </div>
-        `;
-    }
-}
-
-</script>
+    </script>
 
 </body>
+
 </html>
