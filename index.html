@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחשבון תיקון שקען</title>
+    <title>EVGENIM | CNC מחשבוני </title>
 
     <style>
         body {
@@ -21,16 +21,21 @@
 
         .card {
             background: #fff;
+            border: 2px solid #a9bac9;
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+            box-shadow: 0 4px 14px rgba(31, 57, 78, .14);
             margin-bottom: 20px;
         }
 
         h1 {
             text-align: center;
-            font-size: 28px;
-            margin-bottom: 20px;
+            font-size: 26px;
+            color: #fff;
+            background: linear-gradient(105deg, #1d496b, #326f8d);
+            border-radius: 8px;
+            padding: 12px 10px;
+            margin: 0 0 20px;
         }
 
         .simple label {
@@ -51,26 +56,16 @@
             text-align: center;
         }
 
-        button.calculate {
-            width: 100%;
-            margin-top: 25px;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            background: #0078d7;
-            color: white;
-            font-size: 22px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button.calculate:hover {
-            background: #0065b3;
-        }
-
         .result {
             margin-top: 30px;
             text-align: center;
+        }
+
+        .live-note {
+            color: #666;
+            text-align: center;
+            font-size: 14px;
+            margin: -8px 0 22px;
         }
 
         .title {
@@ -191,6 +186,8 @@
 
 <body>
     <div class="container">
+        <p class="live-note">החישובים מתעדכנים אוטומטית כשמשנים את הנתונים.</p>
+
         <div id="single" class="card">
             <h1>מחשבון תיקון שקען</h1>
 
@@ -209,53 +206,76 @@
 
                 <div id="customContainer" style="display:none">
                     <label>זווית ידנית</label>
-                    <input type="number" id="customAngle" step="0.1">
+                    <input type="number" id="customAngle" step="0.1" placeholder="לדוגמה: 118">
                 </div>
 
                 <label>קוטר נדרש (מ״מ)</label>
-                <input type="number" id="target" step="0.0001" value="10">
+                <input type="number" id="target" step="0.0001" placeholder="לדוגמה: 10">
 
                 <label>קוטר שהתקבל (מ״מ)</label>
-                <input type="number" id="actual" step="0.0001" value="9.8">
-
-                <button type="button" class="calculate" onclick="calculateCounterbore()">
-                    חשב תיקון Z
-                </button>
+                <input type="number" id="actual" step="0.0001" placeholder="לדוגמה: 9.8">
 
                 <div id="result" class="result"></div>
             </div>
         </div>
 
         <div id="angle" class="card">
-            <h1>מחשבון תיקון עומק קידוח לפי זווית מקדח</h1>
+            <h1>החלפת זווית מקדח</h1>
 
             <div class="simple">
                 <label>קוטר מקדח (מ״מ)</label>
-                <input type="number" id="drillDiameter" step="0.0001" value="10">
+                <input type="number" id="drillDiameter" step="0.0001" placeholder="לדוגמה: 10">
 
-                <label>זווית מקדח קיים</label>
+                <label>זווית מקור</label>
                 <select id="oldAngle">
                     <option value="118" selected>118°</option>
                     <option value="140">140°</option>
                 </select>
 
-                <label>זווית מקדח חדש</label>
+                <label>זווית חדשה</label>
                 <select id="newAngle">
                     <option value="118">118°</option>
                     <option value="140" selected>140°</option>
                 </select>
-
-                <button type="button" class="calculate" onclick="calculateAngleChange()">
-                    חשב הזזת Z
-                </button>
 
                 <div id="angleResult" class="result"></div>
             </div>
 
         </div>
 
+        <div class="card">
+            <h1>חישוב סל״ד ספינדל</h1>
+
+            <div class="simple">
+                <label>קוטר כלי (מ״מ)</label>
+                <input type="number" id="millDiameter" min="0" step="0.01" placeholder="לדוגמה: 10">
+
+                <label>מהירות חיתוך Vc (מטר/דקה)</label>
+                <input type="number" id="cuttingSpeed" min="0" step="0.1" placeholder="לפי חומר והמלצת יצרן">
+
+                <div id="rpmResult" class="result"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h1>חישוב קצב התקדמות שולחן</h1>
+
+            <div class="simple">
+                <label>סל״ד ספינדל (מהחישוב הקודם)</label>
+                <input type="number" id="feedRpm" min="0" step="1" placeholder="מחושב אוטומטית או הזן ידנית">
+
+                <label>מספר שיניים בכרסום</label>
+                <input type="number" id="toothCount" min="1" step="1" placeholder="לדוגמה: 4">
+
+                <label>התקדמות לשן fz (מ״מ/שן)</label>
+                <input type="number" id="feedPerTooth" min="0" step="0.001" placeholder="לפי חומר והמלצת יצרן">
+
+                <div id="tableFeedResult" class="result"></div>
+            </div>
+        </div>
+
         <footer dir="ltr">
-          CNC Countersink Calculator | © 2026 EVGENIM
+          CNC Machining Calculator | © 2026 EVGENIM
         </footer>
     </div>
 
@@ -287,9 +307,10 @@
             const actual = parseFloat(
                 document.getElementById("actual").value
             );
+            const result = document.getElementById("result");
 
             if (isNaN(angle) || isNaN(target) || isNaN(actual)) {
-                alert("יש למלא את כל השדות");
+                result.innerHTML = "";
                 return;
             }
 
@@ -297,15 +318,13 @@
                 (target - actual) /
                 (2 * Math.tan((angle / 2) * Math.PI / 180));
 
-            const result = document.getElementById("result");
-
             if (Math.abs(deltaZ) < 0.0001) {
                 result.innerHTML =
                     '<div class="title">אין צורך בתיקון</div>';
                 return;
             }
 
-            const value = Math.abs(deltaZ).toFixed(3);
+            const value = Math.abs(deltaZ).toFixed(4);
 
             if (deltaZ > 0) {
                 result.innerHTML =
@@ -340,7 +359,7 @@
                 isNaN(newAngle) ||
                 drill <= 0
             ) {
-                alert("יש להזין קוטר וזוויות תקינים");
+                result.innerHTML = "";
                 return;
             }
 
@@ -351,7 +370,7 @@
                 radius / Math.tan((newAngle / 2) * Math.PI / 180);
 
             const shift = newTipDepth - oldTipDepth;
-            const absShift = Math.abs(shift).toFixed(3);
+            const absShift = Math.abs(shift).toFixed(4);
 
             if (Math.abs(shift) < 0.0001) {
                 result.innerHTML =
@@ -369,6 +388,113 @@
                     '<div class="value red">▲ ' + absShift + ' מ״מ</div>';
             }
         }
+
+        function calculateSpindleSpeed() {
+            const diameter = parseFloat(
+                document.getElementById("millDiameter").value
+            );
+            const cuttingSpeed = parseFloat(
+                document.getElementById("cuttingSpeed").value
+            );
+            const result = document.getElementById("rpmResult");
+
+            if (
+                isNaN(diameter) ||
+                isNaN(cuttingSpeed) ||
+                diameter <= 0 ||
+                cuttingSpeed <= 0
+            ) {
+                result.innerHTML = "";
+                document.getElementById("feedRpm").value = "";
+                document.getElementById("tableFeedResult").innerHTML = "";
+                return;
+            }
+
+            const rpm = Math.round(
+                (1000 * cuttingSpeed) / (Math.PI * diameter)
+            );
+            document.getElementById("feedRpm").value = rpm;
+            result.innerHTML =
+                '<div class="title green">מהירות ספינדל (S)</div>' +
+                '<div class="value green">S = ' + rpm + ' סל״ד</div>';
+            calculateTableFeed();
+        }
+
+        function calculateTableFeed() {
+            const rpmInput = document.getElementById("feedRpm");
+            const rpm = Math.round(parseFloat(rpmInput.value));
+            const toothCount = parseInt(
+                document.getElementById("toothCount").value,
+                10
+            );
+            const feedPerTooth = parseFloat(
+                document.getElementById("feedPerTooth").value
+            );
+            const result =
+                document.getElementById("tableFeedResult");
+
+            if (!isNaN(rpm) && rpm > 0) {
+                rpmInput.value = rpm;
+            }
+
+            if (
+                isNaN(rpm) ||
+                isNaN(toothCount) ||
+                isNaN(feedPerTooth) ||
+                rpm <= 0 ||
+                toothCount <= 0 ||
+                feedPerTooth <= 0
+            ) {
+                result.innerHTML = "";
+                return;
+            }
+
+            const tableFeed = Math.round(rpm * toothCount * feedPerTooth);
+            result.innerHTML =
+                '<div class="title green">קצב התקדמות שולחן (F)</div>' +
+                '<div class="value green">' +
+                'F = ' + tableFeed + ' מ״מ/דקה</div>';
+        }
+
+        ["angle", "customAngle", "target", "actual"].forEach(function (id) {
+            const field = document.getElementById(id);
+            field.addEventListener("input", function () {
+                calculateCounterbore();
+            });
+            field.addEventListener("change", function () {
+                calculateCounterbore();
+            });
+        });
+
+        ["drillDiameter", "oldAngle", "newAngle"].forEach(function (id) {
+            const field = document.getElementById(id);
+            field.addEventListener("input", function () {
+                calculateAngleChange();
+            });
+            field.addEventListener("change", function () {
+                calculateAngleChange();
+            });
+        });
+
+        ["millDiameter", "cuttingSpeed"].forEach(function (id) {
+            const field = document.getElementById(id);
+            field.addEventListener("input", function () {
+                calculateSpindleSpeed();
+            });
+            field.addEventListener("change", function () {
+                calculateSpindleSpeed();
+            });
+        });
+
+        ["feedRpm", "toothCount", "feedPerTooth"].forEach(function (id) {
+            const field = document.getElementById(id);
+            field.addEventListener("input", function () {
+                calculateTableFeed();
+            });
+            field.addEventListener("change", function () {
+                calculateTableFeed();
+            });
+        });
     </script>
 </body>
 
